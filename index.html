@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pattern Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Pattern Generator</h1>
+
+    <label>Enter Symbol:</label>
+    <input type="text" id="symbol" placeholder="e.g. *">
+
+    <label>Enter Rows:</label>
+    <input type="number" id="rows" placeholder="e.g. 5">
+
+    <label>Select Pattern:</label>
+    <select id="pattern">
+        <option value="inverted">Inverted Pattern</option>
+        <option value="pyramid">Full Pyramid</option>
+    </select>
+
+    <button onclick="generatePattern()">Generate</button>
+
+    <pre id="output"></pre>
+</div>
+
+<script>
+function generatePattern() {
+    const symbol = document.getElementById("symbol").value;
+    const rows = document.getElementById("rows").value;
+    const pattern = document.getElementById("pattern").value;
+
+    let output = "";
+
+    if (pattern === "inverted") {
+        for (let i = rows; i >= 1; i--) {
+            for (let j = 1; j <= i; j++) {
+                output += symbol + " ";
+            }
+            output += "\n";
+        }
+    } else {
+        for (let i = 1; i <= rows; i++) {
+            for (let j = 1; j <= rows - i; j++) {
+                output += " ";
+            }
+            for (let j = 1; j <= i; j++) {
+                output += symbol + " ";
+            }
+            output += "\n";
+        }
+    }
+
+    document.getElementById("output").textContent = output;
+}
+</script>
+
+</body>
+</html>
